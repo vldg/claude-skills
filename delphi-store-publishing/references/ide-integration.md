@@ -39,6 +39,15 @@ TWIDGET128_PNG RCDATA "..\Resources\ComponentIcons\png\Widget-128.png"
   artwork of your own, save the PNGs and the BMP under the same names and run it
   with `-ResourcesOnly`. Original artwork only: no logo or trademark of a third
   party.
+- The template handles one registration unit (`RegistrationUnit`). A product whose
+  icons come from its own drawing script, or whose components register from several
+  units (optional packages, each with its `.dcr`), keeps that script as
+  `Scripts\Build-ComponentIcons.ps1` instead of the template's. It takes its release
+  and source folder from `Product.psd1` (`Resolve-DelphiVersion`, `SourceFolder`),
+  and `Components` and `ProductIcon` still name the icons for DPM and GetIt. Never run
+  the template's script over drawn artwork without `-ResourcesOnly`: it redraws every
+  image as a monogram. Check a migration by redrawing in a scratch copy: the images,
+  `.rc` and `.dcr` must come out byte for byte the same.
 - Lazarus does not read the `.dcr` (hence the `{$IFNDEF FPC}`): without a Lazarus
   resource of its own the component gets the default palette icon there.
 

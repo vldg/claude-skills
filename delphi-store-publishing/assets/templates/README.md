@@ -14,7 +14,7 @@ what differs lives in `Scripts\Product.psd1` and in the definition files.
 | `Scripts\Build-TMSRegistry.ps1` | `Scripts\` | private zipfile registry, isolated install from the pushed state, merge into a shared registry |
 | `Scripts\Build-DPMPackage.ps1` | `Scripts\` | `dpm pack`, private folder source and cache, `dpm cache install` |
 | `Scripts\Build-GetItPackage.ps1` | `Scripts\` | GetIt local package (zip, license, image, one JSON per release), checked statically |
-| `Scripts\Build-ComponentIcons.ps1` | `Scripts\` | monogram palette icons, `.rc` and `.dcr` (`-ResourcesOnly` keeps hand-drawn images) |
+| `Scripts\Build-ComponentIcons.ps1` | `Scripts\` | monogram palette icons, `.rc` and `.dcr` of one registration unit (`-ResourcesOnly` keeps hand-drawn images); a product with its own drawing script or several registration units keeps its script (`references/ide-integration.md`) |
 | `Scripts\Invoke-StoreValidation.ps1` | `Scripts\` | runs every validation, writes `Output\results.json` |
 | `tmsbuild.yaml` | root | Smart Setup definition |
 | `Product.dspec` | root, renamed `<DpmId>.dspec` | DPM definition |

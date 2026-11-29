@@ -80,6 +80,11 @@ that still holds a `{{...}}` placeholder.
 
 1. Copy `assets/templates/Scripts/` into the project's `Scripts\` (keep a script the
    project already has only if it does more; then port the template's checks to it).
+   The usual case is an icon script that draws real artwork or serves several
+   registration units (`ide-integration.md`). Functions a project's own scripts or
+   tests took from an older `BuildTools.ps1` (a demo helper, for instance) move to a
+   project-only file that those scripts dot-source after `BuildTools.ps1`: the
+   template's `BuildTools.ps1` stays unchanged.
 2. Fill in `Product.psd1` from the profile and the project: no `{{` may remain.
 3. Product-specific checks (a `{$IFDEF}` the packages need, a generated file that
    must match) go to `Scripts\Product.Checks.ps1`:
