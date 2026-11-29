@@ -1,0 +1,53 @@
+# =====================================================================================================
+# DPM (Delphi Package Manager) spec file for {{DpmId}}: rename this file to {{DpmId}}.dspec.
+# See https://docs.delphi.dev/getting-started/creating-packages.html
+# Validate locally with .\Scripts\Build-DPMPackage.ps1, which packs it and builds the package in a
+# private DPM cache, without IDE integration.
+# =====================================================================================================
+min dpm client version: 1.0
+
+metadata:
+  id: {{DpmId}}
+  version: {{Version}}
+  description: {{Description}}
+  authors:
+    - {{Vendor}}
+  license: {{License}}
+  copyright: {{Copyright}}
+  projectUrl: {{VendorUrl}}
+  repositoryUrl: {{ProjectUrl}}
+  repositoryType: git
+  icon: ./Resources/ComponentIcons/png/{{IconName}}-128.png
+  readme: ./README.md
+  tags:
+    - {{Tag}}
+  frameworks:
+    - VCL
+
+# One entry per Delphi release, with the package folder of tmsbuild.yaml. Platforms inline:
+# Win32, Win64, MacOS64, MacOSARM64, Linux64.
+targetPlatforms:
+  - compiler: 13.0
+    platforms: [Win32, Win64]
+    variables:
+      packageFolder: 370
+
+templates:
+  - name: default
+    source:
+      # Every file type the packages need (.dfm, .rc, .ico...): DPM packs only what is listed.
+      # Not README.md nor the icon: their fields pack them, and DPM refuses duplicates.
+      - src: ./LICENSE
+      - src: ./Source/*.pas
+      - src: ./Source/*.inc
+      - src: ./Source/*.dcr
+      - src: ./Source/*.rc
+      - src: ./Package/$packageFolder$/*.dpk
+      - src: ./Package/$packageFolder$/*.dproj
+      - src: ./Package/$packageFolder$/*.res
+    build:
+      - project: ./Package/$packageFolder$/{{RuntimePackage}}.dproj
+    # No "dcl" prefix needed: DPM looks for <project><lib suffix>.bpl.
+    design:
+      - project: ./Package/$packageFolder$/{{DesignPackage}}.dproj
+        platforms: [Win32]

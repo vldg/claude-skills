@@ -1,0 +1,6 @@
+# Packaged skills and local leftovers
+*.skill
+__pycache__/
+*.pyc
+Thumbs.db
+.DS_Store

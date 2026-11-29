@@ -1,0 +1,47 @@
+# =====================================================================================================
+# TMS Smart Setup definition file for {{TmsId}}.
+# See https://doc.tmssoftware.com/smartsetup/guide/creating-bundles.html
+# Validate locally with .\Scripts\Build-TMSBundle.ps1, which builds an isolated copy without IDE registration.
+# .\Scripts\Build-TMSRegistry.ps1 adds the git url and packs this file as a private zipfile registry.
+# =====================================================================================================
+# yaml-language-server: $schema=https://raw.githubusercontent.com/tmssoftware/smartsetup/refs/heads/main/tms/example-config/tmsbuild.schema.json
+
+minimum required tmsbuild version: 3.5
+
+application:
+  id: {{TmsId}}
+  name: {{Name}}
+  description: {{Description}}
+  company name: {{Vendor}}
+  copyright: {{Copyright}}
+  license: {{License}}
+  # No home page: Smart Setup 3.5 rejects "homepage", and "url" is the git url that
+  # Build-TMSRegistry.ps1 adds.
+  version file: version.txt
+
+supported frameworks:
+  # The design package: the IDE editor and palette registration (fmx for a FireMonkey designer).
+  vcl:
+    ide since: delphi13
+    platforms:
+      - win32intel
+      - win64intel
+  # The runtime package (vcl or fmx if it uses one). Add macos64intel, macos64arm, linux64
+  # when the packages support them; leave out a platform whose .dpk clauses need an
+  # {$IFDEF} (Smart Setup 3.5 rewrites them without directives) and say so here.
+  rtl:
+    ide since: delphi13
+    platforms:
+      - win32intel
+      - win64intel
+
+packages:
+  - {{RuntimePackage}}: [runtime, rtl]
+  - {{DesignPackage}}: [design, vcl]
+
+package options:
+  root package folder: Package
+  # One line per Delphi release (Smart Setup 3.5 fails with "Range check error" on
+  # "delphi13+"), each with its own Package\<folder>.
+  package folders:
+    delphi13: 370

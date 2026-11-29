@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "vendor": {
+    "name": "Acme Software",
+    "copyright": "Acme Software",
+    "url": "https://www.example.com",
+    "idPrefix": "acme",
+    "dpmIdPrefix": "Acme"
+  },
+  "license": {
+    "id": "",
+    "file": ""
+  },
+  "repository": {
+    "urlPattern": "https://github.com/acme/{repo}"
+  },
+  "docs": {
+    "language": "en"
+  },
+  "defaults": {
+    "channels": ["tms", "dpm", "getit"],
+    "delphiVersions": ["13"],
+    "platforms": ["Win32", "Win64"],
+    "sourceFolder": "Source",
+    "packageFolder": "{Package}",
+    "libSuffix": "Pinned",
+    "runtimeSuffix": "RT",
+    "designSuffix": "DT",
+    "iconColor": "#2F6DB5"
+  },
+  "tms": {
+    "exe": "",
+    "smartSetupRoot": "",
+    "registryName": "acme",
+    "registryFolder": "",
+    "bareRepositoriesFolder": ""
+  },
+  "dpm": {
+    "exe": "",
+    "sourceName": "acme",
+    "publishFolder": ""
+  },
+  "referenceProjects": [],
+  "notes": []
+}
