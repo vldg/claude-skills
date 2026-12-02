@@ -122,8 +122,14 @@ Each costs real time once; the references explain them.
   (builds into `Package\<folder>\<platform>\<config>`), rewrites the `.dpk`
   clauses without compiler directives (no `{$IFDEF}` survives: keep that platform
   out of its `rtl` platforms if the package needs one), scans every folder below
-  its root (keep bundle and registry roots apart), and wants forward slashes in a
-  registry URL (`file:///X:/...`: it strips the leading `/` only before `X:/`).
+  its root (keep bundle and registry roots apart), wants forward slashes in a
+  registry URL (`file:///X:/...`: it strips the leading `/` only before `X:/`),
+  and registers every Delphi package with the description "(Untitled)" - it
+  never reads the package's own description: write the `Known Packages` value
+  after a real install (`references/tms-smart-setup.md`).
+- Without a registry, a real install still works: copy the validated bundle into
+  `<Smart Setup root>\Products\<id>`, then `tms build <id> -full` from the root,
+  IDE closed (`references/tms-smart-setup.md`).
 - A private registry zip holds `<product id>/tmsbuild.yaml` with `url:` (and
   `vcs protocol: git`, the default, written for clarity); Smart Setup clones the
   remote's default branch, so the registry validates what is pushed, not the

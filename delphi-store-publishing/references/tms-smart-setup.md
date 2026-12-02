@@ -129,11 +129,36 @@ registry root (`Output\TMS\Bundle` and `Output\TMS\Registry` stay siblings).
   release.
 - `tms server-add` never replaces a server: it fails with `Server "<name>" is
   already added in tms.config.yaml.`; `tms server-remove <name>` first.
+- Registration writes "(Untitled)" for every Delphi package:
+  `TDelphiInstaller.RegisterPackage` calls `IDEInfo.RegisterPackage(file,
+  platform)` without a description, and `Deget.DelphiInfo.pas` then defaults to
+  `'(Untitled)'` in `Known Packages` - it never reads the package's
+  `{$DESCRIPTION}` or version info. Name them anyway (they are what an empty
+  registry value would show and what consumers get), then after a real install
+  write the registry value itself (`Set-ItemProperty` on
+  `HKCU:\Software\Embarcadero\BDS\<nn>.0\Known Packages`, value name = the BPL
+  path in `.tmssetup\build\bpl`). A later `tms build` rewrites "(Untitled)":
+  redo the registry write after it.
 
-## Installing from a local clone (no registry)
+## Installing for real without a registry (local bundle or clone)
 
-In a `tms.config.yaml`, add the clone under `additional products folders` (same
-drive as the Smart Setup folder), then `tms build <product id>`.
+`tms install <id>` needs a registry (remote or zip). Without one, install the
+validated bundle by hand, IDE closed:
+
+1. Copy the bundle (`Output\TMS\Bundle\<id>`, written by `Build-TMSBundle.ps1`)
+   into `<Smart Setup root>\Products\<id>`, without its `.tmssetup` folder.
+2. From the root, `tms build <id> -full`: it builds every package and registers
+   the design one in the IDE (`Known Packages`, Library path, Browsing path,
+   Debug DCU path), and hard-links the BPLs into `<root>\.tmssetup\build\bpl`.
+3. Check the registration: `HKCU\Software\Embarcadero\BDS\<nn>.0\Known Packages`.
+
+Alternatively, add the clone under `additional products folders` in the root's
+`tms.config.yaml` (same drive as the Smart Setup folder), then `tms build
+<product id>` from the root.
+
+Running `tms build` in the repository folder itself fails first with "doesn't
+look like a valid folder for TMS Smart Setup" - Smart Setup only scans folders
+under its root, plus those `additional products folders`.
 
 ## Outputs and git
 
